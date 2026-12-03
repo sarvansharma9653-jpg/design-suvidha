@@ -579,72 +579,140 @@
         </nav>
     </div>
     <main>
-        <!-- ====== SECTION 1: HERO BANNER WITH DUAL BUSINESS CARDS ====== -->
-        <section class="hero-banner-v3" id="home">
-            <div class="container hero-v4-container">
-                <div class="hero-v4-grid">
-                    <!-- LEFT COLUMN: Headline, Subheading, Features, CTAs -->
-                    <div class="hero-v4-content" data-anim="fade-up">
-                        <div class="hero-v4-badge">
+        <!-- ====== SECTION 1: SUPER91-STYLE SLIDING HERO BANNERS ====== -->
+        <section class="hero-banner-v3 hero-slider-v5" id="home">
+            <div class="container hero-v5-container">
+
+                <!-- Compact Vibrant Brand & Dual-Service Ribbon -->
+                <div class="hero-promo-ribbon" data-anim="fade-up">
+                    <div class="hero-ribbon-left">
+                        <span class="hero-ribbon-badge">
                             <span class="badge-dot"></span>
-                            <span>🏢 UDYAM-RJ-17-0675057 · Factory Direct Gifting Store & Growth Agency</span>
-                        </div>
-                        
-                        <h1 class="hero-v4-title">
-                            Everything Your Business <span class="hero-v4-gradient">Needs to Grow</span>
+                            UDYAM-RJ-17-0675057 · ⭐ 4.9/5
+                        </span>
+                        <h1 class="hero-ribbon-title">
+                            Everything Your Business <span class="hero-ribbon-highlight">Needs to Grow</span>
                         </h1>
-                        
-                        <p class="hero-v4-subtitle">
-                            Printing, corporate gifts, customized products aur digital marketing.
-                        </p>
-                        
-                        <p class="hero-v4-desc">
-                            Ek hi trusted platform par factory wholesale rates par personalized corporate merchandise, customized hampers aur high-conversion Meta & Google performance marketing campaigns.
-                        </p>
-
-                        <!-- Key Highlight Points -->
-                        <div class="hero-v4-points">
-                            <div class="hero-point-item">
-                                <span>🏷️ Factory Wholesale Rates</span>
-                            </div>
-                            <div class="hero-point-item">
-                                <span>🚚 Pan-India Fast Dispatch</span>
-                            </div>
-                            <div class="hero-point-item">
-                                <span>📈 4.8X Measurable ROAS</span>
-                            </div>
-                            <div class="hero-point-item">
-                                <span>🛡️ 100% Quality Guaranteed</span>
-                            </div>
-                        </div>
-
-                        <!-- TWO PROMINENT BUTTONS -->
-                        <div class="hero-v4-actions">
-                            <a href="#featured-products" class="btn-hero-prominent btn-hero-shop">
-                                <span class="btn-icon">🛒</span>
-                                <span class="btn-text">
-                                    <strong>Shop Products</strong>
-                                    <small>Wholesale & Custom Gifts ➔</small>
-                                </span>
-                            </a>
-                            <a href="#services" class="btn-hero-prominent btn-hero-grow">
-                                <span class="btn-icon">🚀</span>
-                                <span class="btn-text">
-                                    <strong>Grow Your Business</strong>
-                                    <small>Digital Marketing & Ads ➔</small>
-                                </span>
-                            </a>
-                        </div>
-
-                        <!-- Trust Social Proof Bar -->
-                        <div class="hero-v4-social-proof">
-                            <span class="stars-row">⭐⭐⭐⭐⭐</span>
-                            <span class="proof-text">
-                                <strong>4.9/5 Rating</strong> · 500+ Businesses Served · 10,000+ Custom Deliveries
-                            </span>
-                        </div>
+                    </div>
+                    <div class="hero-ribbon-right">
+                        <a href="#featured-products" class="ribbon-cta-pill ribbon-cta-shop">
+                            <span>🛒</span> Shop Wholesale Gifts
+                        </a>
+                        <a href="#services" class="ribbon-cta-pill ribbon-cta-grow">
+                            <span>🚀</span> Meta &amp; Google Ads
+                        </a>
                     </div>
                 </div>
+
+                <!-- Multi-Card Sliding Promotional Banners Carousel -->
+                <div class="hero-carousel-wrapper" id="hero-banner-carousel" aria-label="Featured Promotions Carousel">
+                    <button type="button" class="hero-carousel-arrow hero-arrow-prev" id="hero-prev-btn" aria-label="Previous banners">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+
+                    <div class="hero-carousel-viewport" id="hero-carousel-viewport">
+                        <div class="hero-carousel-track" id="hero-carousel-track">
+
+                            <!-- SLIDE 1: Corporate Gift Hampers -->
+                            <a href="#featured-products" class="hero-slide-card theme-dark-gold" onclick="if(window.filterLiveCategory) filterLiveCategory('corporate-gifting')">
+                                <img src="assets/banners/banner-gifting.jpg" alt="Custom Corporate Gift Hampers - Diaries, Laser Pens and Bottles" class="hero-slide-bg" loading="eager">
+                                <div class="hero-slide-overlay"></div>
+                                <div class="hero-slide-content">
+                                    <span class="hero-slide-tag tag-gold">🏢 FACTORY WHOLESALE · UP TO 40% OFF</span>
+                                    <h2 class="hero-slide-heading">CORPORATE<br><span>GIFT HAMPERS</span></h2>
+                                    <p class="hero-slide-sub">Diaries • Laser Pens • Steel Flasks • Kits</p>
+                                    <div class="hero-slide-chips">
+                                        <span>✓ Custom Logo</span>
+                                        <span>✓ Pan-India Dispatch</span>
+                                    </div>
+                                    <span class="hero-slide-cta cta-gold">Explore Gifting ➔</span>
+                                </div>
+                            </a>
+
+                            <!-- SLIDE 2: Visiting Cards & Printing Solutions -->
+                            <a href="#featured-products" class="hero-slide-card theme-teal-cyan" onclick="if(window.filterLiveCategory) filterLiveCategory('printing-solutions')">
+                                <img src="assets/banners/banner-printing.jpg" alt="Visiting Cards, Stickers, Brochures and ID Card Printing" class="hero-slide-bg" loading="eager">
+                                <div class="hero-slide-overlay"></div>
+                                <div class="hero-slide-content">
+                                    <span class="hero-slide-tag tag-cyan">🖨️ EXPRESS PRINTING SOLUTIONS</span>
+                                    <h2 class="hero-slide-heading">VISITING CARDS<br><span>&amp; BRAND PRINT</span></h2>
+                                    <p class="hero-slide-sub">Matte Cards • ID Cards • Stickers • Flyers</p>
+                                    <div class="hero-slide-chips">
+                                        <span>✓ UV &amp; Offset Print</span>
+                                        <span>✓ Wholesale Rates</span>
+                                    </div>
+                                    <span class="hero-slide-cta cta-light">Order Printing ➔</span>
+                                </div>
+                            </a>
+
+                            <!-- SLIDE 3: Personalised Mugs & Bottles -->
+                            <a href="#featured-products" class="hero-slide-card theme-warm-cream" onclick="if(window.filterLiveCategory) filterLiveCategory('mugs')">
+                                <img src="assets/banners/banner-mugs.jpg" alt="Personalised Photo Mugs, Magic Mugs and Smart Water Bottles" class="hero-slide-bg" loading="eager">
+                                <div class="hero-slide-overlay"></div>
+                                <div class="hero-slide-content">
+                                    <span class="hero-slide-tag tag-orange">☕ MADE JUST FOR YOU</span>
+                                    <h2 class="hero-slide-heading">MUGS &amp; BOTTLES<br><span>CUSTOM PRINT</span></h2>
+                                    <p class="hero-slide-sub">Photo Mugs • Magic Mugs • LED Flasks</p>
+                                    <div class="hero-slide-chips">
+                                        <span>✓ HD Sublimation</span>
+                                        <span>✓ MOQ: 1 Piece</span>
+                                    </div>
+                                    <span class="hero-slide-cta cta-dark">Personalise Now ➔</span>
+                                </div>
+                            </a>
+
+                            <!-- SLIDE 4: Rollup Standees & Outdoor Signage -->
+                            <a href="#featured-products" class="hero-slide-card theme-royal-blue" onclick="if(window.filterLiveCategory) filterLiveCategory('signage-printing')">
+                                <img src="assets/banners/banner-signage.jpg" alt="Rollup Standees, Vinyl, Sunboard and Backlit Glow Signage" class="hero-slide-bg" loading="lazy">
+                                <div class="hero-slide-overlay"></div>
+                                <div class="hero-slide-content">
+                                    <span class="hero-slide-tag tag-blue">🏢 INDOOR &amp; OUTDOOR SIGNAGE</span>
+                                    <h2 class="hero-slide-heading">ROLLUP STANDEE<br><span>&amp; GLOW BOARDS</span></h2>
+                                    <p class="hero-slide-sub">Standees • Sunboard • Vinyl • Flex Sign</p>
+                                    <div class="hero-slide-chips">
+                                        <span>✓ Weatherproof Print</span>
+                                        <span>✓ Factory Rates</span>
+                                    </div>
+                                    <span class="hero-slide-cta cta-light">Shop Signage ➔</span>
+                                </div>
+                            </a>
+
+                            <!-- SLIDE 5: Digital Marketing & Performance Ads -->
+                            <a href="#services" class="hero-slide-card theme-emerald-growth">
+                                <img src="assets/banners/banner-marketing.jpg" alt="Digital Marketing, Meta Ads, Google Ads and GMB SEO Growth Agency" class="hero-slide-bg" loading="lazy">
+                                <div class="hero-slide-overlay"></div>
+                                <div class="hero-slide-content">
+                                    <span class="hero-slide-tag tag-emerald">🚀 PERFORMANCE GROWTH AGENCY</span>
+                                    <h2 class="hero-slide-heading">SCALE WITH<br><span>META &amp; GOOGLE ADS</span></h2>
+                                    <p class="hero-slide-sub">4.8X Avg ROAS • GMB SEO • 3D Websites</p>
+                                    <div class="hero-slide-chips">
+                                        <span>✓ 500+ Clients</span>
+                                        <span>✓ Free Growth Audit</span>
+                                    </div>
+                                    <span class="hero-slide-cta cta-gold">Grow Business ➔</span>
+                                </div>
+                            </a>
+
+                        </div>
+
+                        <!-- Bottom Pagination Dots (Super91 style pill indicator) -->
+                        <div class="hero-carousel-dots" id="hero-carousel-dots" role="tablist" aria-label="Banner slide pagination"></div>
+                    </div>
+
+                    <button type="button" class="hero-carousel-arrow hero-arrow-next" id="hero-next-btn" aria-label="Next banners">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+
+                <!-- Quick Trust Highlights Strip -->
+                <div class="hero-trust-strip">
+                    <span>🏷️ Factory Wholesale Rates</span>
+                    <span>🚚 Pan-India Fast Dispatch</span>
+                    <span>📈 4.8X Measurable ROAS</span>
+                    <span>🛡️ 100% Quality Guaranteed</span>
+                    <span>⭐ 10,000+ Custom Deliveries</span>
+                </div>
+
             </div>
         </section>
 

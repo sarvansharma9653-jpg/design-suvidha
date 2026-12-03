@@ -3429,28 +3429,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Global category filter helper (used by Printvenue mega menu)
+    // Global category filter helper (used by hero banners & Printvenue mega menu)
     window.filterLiveCategory = function(catName) {
-        const filterBtns = document.querySelectorAll('#home-store-filters .filter-btn');
-        const cards = document.querySelectorAll('#home-product-grid .product-card');
-
-        filterBtns.forEach(b => {
-            if (b.getAttribute('data-cat') === catName) {
-                b.classList.add('active');
-            } else {
-                b.classList.remove('active');
-            }
-        });
-
-        cards.forEach(c => {
-            const cardCat = c.getAttribute('data-cat');
-            const cardGroup = c.getAttribute('data-group');
-            if (catName === 'all' || cardCat === catName || cardGroup === catName) {
-                c.style.display = 'flex';
-            } else {
-                c.style.display = 'none';
-            }
-        });
+        if (typeof filterHomeProducts === 'function') {
+            filterHomeProducts(catName);
+        }
 
         const storeSection = document.getElementById('featured-products');
         if (storeSection) {
@@ -3882,6 +3865,172 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initProductShareSystem();
+
+    // =========================================================================
+    // SUPER91-STYLE MULTI-CARD HERO BANNER CAROUSEL
+    // =========================================================================
+    function initHeroBannerCarousel() {
+        const wrapper = document.getElementById('hero-banner-carousel');
+        const viewport = document.getElementById('hero-carousel-viewport');
+        const track = document.getElementById('hero-carousel-track');
+        const prevBtn = document.getElementById('hero-prev-btn');
+        const nextBtn = document.getElementById('hero-next-btn');
+        const dotsWrap = document.getElementById('hero-carousel-dots');
+
+        if (!wrapper || !viewport || !track) return;
+
+        const slides = Array.from(track.querySelectorAll('.hero-slide-card'));
+        if (slides.length === 0) return;
+
+        let currentIndex = 0;
+        let maxIndex = 0;
+        let stepWidth = 0;
+        let maxOffset = 0;
+        let autoTimer = null;
+        let touchStartX = 0;
+        let touchDeltaX = 0;
+        let isDragging = false;
+        let didSwipe = false;
+
+        function computeMetrics() {
+            const gap = parseFloat(getComputedStyle(track).gap) || 14;
+            const cardWidth = slides[0].getBoundingClientRect().width;
+            stepWidth = cardWidth + gap;
+            const totalTrackWidth = slides.length * cardWidth + (slides.length - 1) * gap;
+            maxOffset = Math.max(0, totalTrackWidth - viewport.clientWidth);
+            // Number of distinct slide stops without leaving trailing whitespace
+            maxIndex = stepWidth > 0 ? Math.max(0, Math.ceil(maxOffset / stepWidth)) : 0;
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+            renderDots();
+            applyTransform(false);
+        }
+
+        function renderDots() {
+            if (!dotsWrap) return;
+            const count = maxIndex + 1;
+            dotsWrap.innerHTML = '';
+            if (count <= 1) {
+                dotsWrap.style.display = 'none';
+                return;
+            }
+            dotsWrap.style.display = 'flex';
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'hero-dot-btn' + (i === currentIndex ? ' active' : '');
+                dot.setAttribute('aria-label', `Go to banner ${i + 1}`);
+                dot.addEventListener('click', () => {
+                    goTo(i);
+                    restartAutoPlay();
+                });
+                dotsWrap.appendChild(dot);
+            }
+        }
+
+        function applyTransform(animate = true) {
+            track.style.transition = animate ? 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+            const offset = Math.min(currentIndex * stepWidth, maxOffset);
+            track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+
+            if (dotsWrap) {
+                const dots = dotsWrap.querySelectorAll('.hero-dot-btn');
+                dots.forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
+            }
+        }
+
+        function goTo(index) {
+            if (maxIndex === 0) return;
+            if (index > maxIndex) {
+                currentIndex = 0;
+            } else if (index < 0) {
+                currentIndex = maxIndex;
+            } else {
+                currentIndex = index;
+            }
+            applyTransform(true);
+        }
+
+        function startAutoPlay() {
+            stopAutoPlay();
+            if (maxIndex === 0) return;
+            autoTimer = setInterval(() => {
+                goTo(currentIndex + 1);
+            }, 3800);
+        }
+
+        function stopAutoPlay() {
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        }
+
+        function restartAutoPlay() {
+            stopAutoPlay();
+            startAutoPlay();
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                goTo(currentIndex - 1);
+                restartAutoPlay();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                goTo(currentIndex + 1);
+                restartAutoPlay();
+            });
+        }
+
+        wrapper.addEventListener('mouseenter', stopAutoPlay);
+        wrapper.addEventListener('mouseleave', startAutoPlay);
+
+        viewport.addEventListener('touchstart', (e) => {
+            if (!e.touches || !e.touches.length) return;
+            touchStartX = e.touches[0].clientX;
+            touchDeltaX = 0;
+            isDragging = true;
+            didSwipe = false;
+            stopAutoPlay();
+        }, { passive: true });
+
+        viewport.addEventListener('touchmove', (e) => {
+            if (!isDragging || !e.touches || !e.touches.length) return;
+            touchDeltaX = e.touches[0].clientX - touchStartX;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            if (Math.abs(touchDeltaX) > 40) {
+                didSwipe = true;
+                if (touchDeltaX < 0) goTo(currentIndex + 1);
+                else goTo(currentIndex - 1);
+                setTimeout(() => { didSwipe = false; }, 120);
+            }
+            startAutoPlay();
+        });
+
+        track.addEventListener('click', (e) => {
+            if (didSwipe) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+            }
+        }, true);
+
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(computeMetrics, 120);
+        });
+
+        computeMetrics();
+        startAutoPlay();
+    }
+
+    initHeroBannerCarousel();
 
     // Secret Admin Shortcut: Ctrl + Shift + A
     document.addEventListener('keydown', (e) => {

@@ -5151,3 +5151,437 @@ body {
         padding: 14px 16px;
     }
 }
+
+/* =========================================================================
+   SUPER91-STYLE SLIDING HERO BANNERS CAROUSEL (V5)
+   ========================================================================= */
+
+.hero-banner-v3.hero-slider-v5 {
+    background: linear-gradient(180deg, #eef4f7 0%, #ffffff 100%);
+    padding-top: 16px !important;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.hero-store-section .scene-inner {
+    padding-top: 16px !important;
+    padding-bottom: 24px !important;
+}
+
+.hero-v5-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Compact Vibrant Brand & Dual-Service Ribbon */
+.hero-promo-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: linear-gradient(95deg, #041f26 0%, #004b57 55%, #006a7c 100%);
+    border: 1px solid rgba(255, 216, 20, 0.35);
+    border-radius: 14px;
+    padding: 10px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 20px rgba(0, 43, 51, 0.16);
+}
+
+.hero-ribbon-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hero-ribbon-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 216, 20, 0.45);
+    color: #ffd814;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.hero-ribbon-badge .badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+}
+
+.hero-ribbon-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+    line-height: 1.25;
+}
+
+.hero-ribbon-highlight {
+    background: linear-gradient(90deg, #ffd814 0%, #ff9900 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-ribbon-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.ribbon-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+.ribbon-cta-shop {
+    background: linear-gradient(135deg, #ffd814 0%, #ff9900 100%);
+    color: #0f1111 !important;
+    box-shadow: 0 3px 10px rgba(255, 153, 0, 0.35);
+}
+
+.ribbon-cta-grow {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ribbon-cta-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* Carousel Wrapper & Viewport */
+.hero-carousel-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.hero-carousel-viewport {
+    overflow: hidden;
+    border-radius: 16px;
+    position: relative;
+    touch-action: pan-y;
+}
+
+.hero-carousel-track {
+    display: flex;
+    gap: 14px;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+/* Multi-card sizing (shows ~2.65 banners side by side on wide desktop like Super91) */
+.hero-slide-card {
+    flex: 0 0 calc((100% - 28px) / 2.65);
+    height: 235px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    user-select: none;
+}
+
+.hero-slide-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+}
+
+.hero-slide-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    z-index: 1;
+    transition: transform 0.6s ease;
+    pointer-events: none;
+}
+
+.hero-slide-card:hover .hero-slide-bg {
+    transform: scale(1.04);
+}
+
+.hero-slide-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Theme Gradient Masks so Left Copy is Always Razor Sharp */
+.theme-dark-gold .hero-slide-overlay {
+    background: linear-gradient(90deg, rgba(12, 18, 30, 0.95) 0%, rgba(15, 23, 42, 0.80) 44%, rgba(15, 23, 42, 0.10) 76%, transparent 100%);
+}
+.theme-teal-cyan .hero-slide-overlay {
+    background: linear-gradient(90deg, rgba(0, 52, 64, 0.95) 0%, rgba(0, 75, 87, 0.80) 44%, rgba(0, 75, 87, 0.08) 76%, transparent 100%);
+}
+.theme-warm-cream {
+    color: #1f160f !important;
+}
+.theme-warm-cream .hero-slide-overlay {
+    background: linear-gradient(90deg, rgba(253, 242, 228, 0.96) 0%, rgba(251, 234, 212, 0.86) 44%, rgba(251, 234, 212, 0.08) 76%, transparent 100%);
+}
+.theme-royal-blue .hero-slide-overlay {
+    background: linear-gradient(90deg, rgba(6, 38, 102, 0.95) 0%, rgba(8, 53, 135, 0.80) 44%, rgba(8, 53, 135, 0.08) 76%, transparent 100%);
+}
+.theme-emerald-growth .hero-slide-overlay {
+    background: linear-gradient(90deg, rgba(4, 42, 40, 0.95) 0%, rgba(10, 72, 68, 0.80) 44%, rgba(10, 72, 68, 0.08) 76%, transparent 100%);
+}
+
+.hero-slide-content {
+    position: relative;
+    z-index: 3;
+    padding: 18px 20px 18px 26px;
+    max-width: 63%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.hero-slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.tag-gold { background: rgba(255, 216, 20, 0.18); color: #ffd814; border: 1px solid rgba(255, 216, 20, 0.45); }
+.tag-cyan { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.4); }
+.tag-orange { background: rgba(234, 88, 12, 0.14); color: #c2410c; border: 1px solid rgba(234, 88, 12, 0.35); }
+.tag-blue { background: rgba(255, 255, 255, 0.18); color: #e0f2fe; border: 1px solid rgba(255, 255, 255, 0.35); }
+.tag-emerald { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(110, 231, 183, 0.4); }
+
+.hero-slide-heading {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+}
+
+.theme-dark-gold .hero-slide-heading span { color: #ffd814; }
+.theme-teal-cyan .hero-slide-heading span { color: #67e8f9; }
+.theme-warm-cream .hero-slide-heading span { color: #c2410c; }
+.theme-royal-blue .hero-slide-heading span { color: #ffd814; }
+.theme-emerald-growth .hero-slide-heading span { color: #ffd814; }
+
+.hero-slide-sub {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.92;
+    line-height: 1.35;
+}
+
+.hero-slide-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hero-slide-chips span {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(4px);
+}
+
+.theme-warm-cream .hero-slide-chips span {
+    background: rgba(31, 22, 15, 0.08);
+    color: #3f2e21;
+}
+
+.hero-slide-cta {
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: transform 0.2s ease;
+}
+
+.hero-slide-card:hover .hero-slide-cta {
+    transform: translateX(3px);
+}
+
+.cta-gold { background: linear-gradient(135deg, #ffd814 0%, #ff9900 100%); color: #0f1111; }
+.cta-light { background: #ffffff; color: #0f172a; }
+.cta-dark { background: #1e293b; color: #ffffff; }
+
+/* Carousel Left/Right Circular Navigation Arrows (Super91 style) */
+.hero-carousel-arrow {
+    position: absolute;
+    top: calc(50% - 12px);
+    transform: translateY(-50%);
+    z-index: 12;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.hero-carousel-arrow:hover {
+    background: #ffffff;
+    color: #007185;
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+}
+
+.hero-arrow-prev { left: -18px; }
+.hero-arrow-next { right: -18px; }
+
+/* Pagination Dots */
+.hero-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.hero-dot-btn {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hero-dot-btn.active {
+    width: 26px;
+    background: #007185;
+}
+
+/* Quick Trust Highlights Strip below Carousel */
+.hero-trust-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.hero-trust-strip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1199px) {
+    .hero-slide-card {
+        flex: 0 0 calc((100% - 14px) / 2);
+        height: 220px;
+    }
+    .hero-slide-heading {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-banner-v3.hero-slider-v5 {
+        padding-top: 12px !important;
+        padding-bottom: 14px;
+    }
+    .hero-promo-ribbon {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+    .hero-ribbon-title {
+        font-size: 15.5px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-slide-card {
+        flex: 0 0 88%;
+        height: 196px;
+    }
+    .hero-slide-content {
+        max-width: 68%;
+        padding: 14px 16px;
+        gap: 5px;
+    }
+    .hero-slide-heading {
+        font-size: 18px;
+    }
+    .hero-slide-sub {
+        font-size: 11px;
+    }
+    .hero-carousel-arrow {
+        width: 34px;
+        height: 34px;
+    }
+    .hero-arrow-prev { left: 4px; }
+    .hero-arrow-next { right: 4px; }
+    .hero-ribbon-right {
+        width: 100%;
+    }
+    .ribbon-cta-pill {
+        flex: 1;
+        justify-content: center;
+        font-size: 11.5px;
+        padding: 7px 10px;
+    }
+    .hero-trust-strip {
+        gap: 6px 12px;
+        font-size: 11px;
+    }
+}

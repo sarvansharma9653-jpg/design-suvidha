@@ -5158,15 +5158,24 @@ body {
 
 .hero-banner-v3.hero-slider-v5 {
     background: linear-gradient(180deg, #eef4f7 0%, #ffffff 100%);
-    padding-top: 16px !important;
-    padding-bottom: 16px;
+    padding-top: 14px !important;
+    padding-bottom: 10px;
     border-bottom: 1px solid #e2e8f0;
     overflow: hidden;
 }
 
+.store-section.hero-store-section {
+    padding-top: 10px !important;
+    padding-bottom: 40px !important;
+}
+
 .hero-store-section .scene-inner {
-    padding-top: 16px !important;
-    padding-bottom: 24px !important;
+    padding-top: 4px !important;
+    padding-bottom: 20px !important;
+}
+
+.hero-store-section .app-cat-carousel-wrapper {
+    margin-top: 0 !important;
 }
 
 .hero-v5-container {
@@ -5483,7 +5492,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    margin-top: 12px;
+    margin-top: 8px;
 }
 
 .hero-dot-btn {
